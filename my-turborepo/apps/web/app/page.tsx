@@ -72,6 +72,11 @@ function HomeContent() {
             Get started by editing <code>apps/web/app/page.tsx</code>
           </li>
           <li>Save and see your changes instantly.</li>
+          <li>
+            <a href="/jsonforms" style={{ color: '#0070f3' }}>
+              View JSONForms SDK Demo →
+            </a>
+          </li>
         </ol>
 
         <div className={styles.ctas}>
