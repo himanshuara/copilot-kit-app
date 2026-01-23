@@ -1,0 +1,39 @@
+# Source files (only dist should be published)
+src/
+*.ts
+*.tsx
+!*.d.ts
+
+# Build files
+build.js
+tsconfig.json
+tsconfig.build.json
+
+# Development files
+.eslintrc*
+eslint.config.*
+.gitignore
+.DS_Store
+
+# Documentation (keep README.md)
+SETUP.md
+
+# Test files
+**/*.test.*
+**/*.spec.*
+__tests__/
+test/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Misc
+node_modules/
+coverage/

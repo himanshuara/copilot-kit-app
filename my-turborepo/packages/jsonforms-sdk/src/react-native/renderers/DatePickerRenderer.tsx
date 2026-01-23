@@ -16,11 +16,11 @@ type DateTimePickerComponent = ComponentType<{
 const getDateTimePicker = (): DateTimePickerComponent | null => {
   try {
     // Check if we're in a React Native environment
-    // @ts-expect-error - react-native may not be available in web builds
     if (typeof Platform === 'undefined' || Platform.OS === 'web') {
       return null;
     }
     // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-var-requires
+    // @ts-expect-error - require is available in Node.js/React Native runtime
     return require('@react-native-community/datetimepicker')?.default || null;
   } catch {
     return null;

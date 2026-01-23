@@ -18,7 +18,7 @@ export const RadioGroupRenderer = ({
   }
 
   const options = schema.enum || [];
-  const optionLabels = schema.enumNames || options.map(String);
+  const optionLabels = (schema as any).enumNames || options.map(String);
 
   return (
     <View style={styles.container}>

@@ -1,5 +1,5 @@
-import React from 'react';
 import { JsonForms } from '@jsonforms/react';
+import React from 'react';
 import { JsonFormsProps } from '../types';
 import { reactNativeRenderers } from './renderers';
 

@@ -19,7 +19,7 @@ export const SelectRenderer = ({
 
   const [modalVisible, setModalVisible] = useState(false);
   const options = schema.enum || [];
-  const optionLabels = schema.enumNames || options.map(String);
+  const optionLabels = (schema as any).enumNames || options.map(String);
   const selectedIndex = options.findIndex((opt: any) => opt === data);
   const selectedLabel = selectedIndex >= 0 ? optionLabels[selectedIndex] : 'Select...';
 
@@ -65,8 +65,8 @@ export const SelectRenderer = ({
             </View>
             <FlatList
               data={options}
-              keyExtractor={(item, index) => String(index)}
-              renderItem={({ item, index }) => (
+              keyExtractor={(item: any, index: number) => String(index)}
+              renderItem={({ item, index }: { item: any; index: number }) => (
                 <TouchableOpacity
                   style={[
                     styles.optionItem,

@@ -1,14 +1,14 @@
-import { ControlElement, RankedTester, rankWith, scopeEndsWith } from '@jsonforms/core';
+import { RankedTester, rankWith, scopeEndsWith } from '@jsonforms/core';
 import { withJsonFormsControlProps } from '@jsonforms/react';
-import { TextInputRenderer } from './TextInputRenderer';
-import { RadioGroupRenderer } from './RadioGroupRenderer';
-import { CheckboxRenderer } from './CheckboxRenderer';
-import { SelectRenderer } from './SelectRenderer';
-import { NumberInputRenderer } from './NumberInputRenderer';
-import { DatePickerRenderer } from './DatePickerRenderer';
-import { LabelRenderer } from './LabelRenderer';
-import { GroupRenderer } from './GroupRenderer';
 import { CategorizationRenderer } from './CategorizationRenderer';
+import { CheckboxRenderer } from './CheckboxRenderer';
+import { DatePickerRenderer } from './DatePickerRenderer';
+import { GroupRenderer } from './GroupRenderer';
+import { LabelRenderer } from './LabelRenderer';
+import { NumberInputRenderer } from './NumberInputRenderer';
+import { RadioGroupRenderer } from './RadioGroupRenderer';
+import { SelectRenderer } from './SelectRenderer';
+import { TextInputRenderer } from './TextInputRenderer';
 
 // Text input renderer
 export const textInputTester: RankedTester = rankWith(1, scopeEndsWith('text'));
@@ -35,18 +35,18 @@ export const datePickerTester: RankedTester = rankWith(2, scopeEndsWith('date'))
 export const DatePickerControl = withJsonFormsControlProps(DatePickerRenderer);
 
 // Label renderer
-export const labelTester: RankedTester = rankWith(1, (uischema) => uischema.type === 'Label');
+export const labelTester: RankedTester = rankWith(1, (uischema: any) => uischema.type === 'Label');
 export const LabelControl = LabelRenderer;
 
 // Group renderer (layout renderer)
-export const groupTester: RankedTester = rankWith(1, (uischema) => uischema.type === 'Group');
+export const groupTester: RankedTester = rankWith(1, (uischema: any) => uischema.type === 'Group');
 export const GroupControl = GroupRenderer;
 
 // Categorization renderer (layout renderer)
-export const categorizationTester: RankedTester = rankWith(1, (uischema) => uischema.type === 'Categorization');
+export const categorizationTester: RankedTester = rankWith(1, (uischema: any) => uischema.type === 'Categorization');
 export const CategorizationControl = CategorizationRenderer;
 
-export const reactNativeRenderers = [
+export const reactNativeRenderers: Array<{ tester: RankedTester; renderer: any }> = [
   { tester: textInputTester, renderer: TextInputControl },
   { tester: numberInputTester, renderer: NumberInputControl },
   { tester: radioGroupTester, renderer: RadioGroupControl },

@@ -1,11 +1,11 @@
 'use client';
 
-import React from 'react';
-import { JsonForms } from '@jsonforms/react';
 import {
-  materialRenderers,
-  materialCells,
+    materialCells,
+    materialRenderers,
 } from '@jsonforms/material-renderers';
+import { JsonForms } from '@jsonforms/react';
+import React from 'react';
 import { JsonFormsProps } from '../types';
 
 // Default renderers for web

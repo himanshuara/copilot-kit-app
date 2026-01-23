@@ -1,42 +1,96 @@
 {
   "name": "@repo/jsonforms-sdk",
   "version": "0.0.0",
-  "private": true,
+  "description": "Cross-platform JSONForms SDK for web and React Native applications",
+  "keywords": [
+    "jsonforms",
+    "forms",
+    "react",
+    "react-native",
+    "schema",
+    "validation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "private": false,
   "type": "module",
-  "main": "./src/index.ts",
-  "module": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts",
-    "./web": "./src/web/index.tsx",
-    "./react-native": "./src/react-native/index.tsx"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./web": {
+      "types": "./dist/web.d.ts",
+      "import": "./dist/web.mjs",
+      "require": "./dist/web.cjs"
+    },
+    "./react-native": {
+      "types": "./dist/react-native.d.ts",
+      "import": "./dist/react-native.mjs",
+      "require": "./dist/react-native.cjs"
+    },
+    "./package.json": "./package.json"
   },
   "files": [
-    "src"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js --watch",
     "lint": "eslint . --max-warnings 0",
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
   },
-  "dependencies": {
-    "@jsonforms/core": "^3.2.0",
-    "@jsonforms/react": "^3.2.0",
-    "@jsonforms/material-renderers": "^3.2.0",
-    "react": "^19.2.0"
-  },
+  "dependencies": {},
   "devDependencies": {
+    "@jsonforms/core": "^3.2.0",
+    "@jsonforms/material-renderers": "^3.2.0",
+    "@jsonforms/react": "^3.2.0",
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
+    "@types/node": "^22.15.3",
     "@types/react": "19.2.2",
+    "@types/react-native": "^0.73.0",
+    "esbuild": "^0.24.0",
     "eslint": "^9.39.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
     "typescript": "5.9.2"
   },
   "peerDependencies": {
     "react": "^19.2.0"
   },
   "peerDependenciesMeta": {
+    "react-dom": {
+      "optional": true
+    },
     "react-native": {
       "optional": true
+    },
+    "@jsonforms/core": {
+      "optional": false
+    },
+    "@jsonforms/react": {
+      "optional": false
+    },
+    "@jsonforms/material-renderers": {
+      "optional": true
+    },
+    "@react-native-community/datetimepicker": {
+      "optional": true
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

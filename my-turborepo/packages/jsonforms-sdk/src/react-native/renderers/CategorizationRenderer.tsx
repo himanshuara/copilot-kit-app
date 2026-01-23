@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, StyleSheet } from 'react-native';
-import { CategorizationElement, LayoutProps } from '@jsonforms/core';
-import { withJsonFormsLayoutProps } from '@jsonforms/react';
-import { JsonForms } from '@jsonforms/react';
+import { LayoutProps, UISchemaElement } from '@jsonforms/core';
+import { JsonForms, withJsonFormsLayoutProps } from '@jsonforms/react';
+import { useState } from 'react';
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { reactNativeRenderers } from './index';
 
 const CategorizationRendererComponent = ({
@@ -18,7 +17,7 @@ const CategorizationRendererComponent = ({
   }
 
   const [activeCategory, setActiveCategory] = useState(0);
-  const categorizationElement = uischema as CategorizationElement;
+  const categorizationElement = uischema as UISchemaElement & { elements?: Array<UISchemaElement & { label?: string }> };
 
   return (
     <View style={styles.container}>
@@ -28,7 +27,7 @@ const CategorizationRendererComponent = ({
         style={styles.tabContainer}
         contentContainerStyle={styles.tabContent}
       >
-        {categorizationElement.elements?.map((category, index) => (
+        {categorizationElement.elements?.map((category: UISchemaElement & { label?: string }, index: number) => (
           <TouchableOpacity
             key={index}
             style={[
@@ -53,9 +52,7 @@ const CategorizationRendererComponent = ({
           <JsonForms
             schema={schema}
             uischema={categorizationElement.elements[activeCategory]}
-            path={path}
-            enabled={enabled}
-            visible={visible}
+            data={{}}
             renderers={renderers}
           />
         )}

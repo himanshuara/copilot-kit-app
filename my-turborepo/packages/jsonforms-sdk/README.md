@@ -12,13 +12,26 @@ A cross-platform JSONForms SDK that supports both web and React Native applicati
 ## Installation
 
 ```bash
+npm install @repo/jsonforms-sdk
+# or
 pnpm add @repo/jsonforms-sdk
+# or
+yarn add @repo/jsonforms-sdk
 ```
 
-For React Native apps, you'll also need:
+### Peer Dependencies
 
+This package requires the following peer dependencies:
+
+**For Web applications:**
 ```bash
-pnpm add @react-native-community/datetimepicker react-native
+npm install react react-dom @jsonforms/core @jsonforms/react @jsonforms/material-renderers
+```
+
+**For React Native applications:**
+```bash
+npm install react react-native @jsonforms/core @jsonforms/react
+npm install @react-native-community/datetimepicker  # Optional, for date picker support
 ```
 
 ## Usage

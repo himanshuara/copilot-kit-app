@@ -1,8 +1,6 @@
-import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import { GroupElement, LayoutProps } from '@jsonforms/core';
-import { withJsonFormsLayoutProps } from '@jsonforms/react';
-import { JsonForms } from '@jsonforms/react';
+import { LayoutProps, UISchemaElement } from '@jsonforms/core';
+import { JsonForms, withJsonFormsLayoutProps } from '@jsonforms/react';
+import { StyleSheet, Text, View } from 'react-native';
 import { reactNativeRenderers } from './index';
 
 const GroupRendererComponent = ({
@@ -17,7 +15,7 @@ const GroupRendererComponent = ({
     return null;
   }
 
-  const groupElement = uischema as GroupElement;
+  const groupElement = uischema as UISchemaElement & { elements?: UISchemaElement[]; label?: string };
 
   return (
     <View style={styles.container}>
@@ -25,14 +23,12 @@ const GroupRendererComponent = ({
         <Text style={styles.groupLabel}>{groupElement.label}</Text>
       )}
       <View style={styles.groupContent}>
-        {groupElement.elements?.map((element, index) => (
+        {groupElement.elements?.map((element: UISchemaElement, index: number) => (
           <JsonForms
             key={index}
             schema={schema}
             uischema={element}
-            path={path}
-            enabled={enabled}
-            visible={visible}
+            data={{}}
             renderers={renderers}
           />
         ))}

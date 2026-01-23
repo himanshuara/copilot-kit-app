@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { LabelElement } from '@jsonforms/core';
 
-interface LabelRendererProps {
+export interface LabelRendererProps {
   uischema: LabelElement;
   path: string;
 }

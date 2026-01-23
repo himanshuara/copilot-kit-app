@@ -28,7 +28,7 @@ export const TextInputRenderer = ({
       <TextInput
         style={[styles.input, errors ? styles.inputError : null]}
         value={data || ''}
-        onChangeText={(text) => handleChange(path, text)}
+        onChangeText={(text: string) => handleChange(path, text)}
         placeholder={schema.description || ''}
         editable={enabled}
         autoCapitalize="none"
