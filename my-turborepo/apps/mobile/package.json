@@ -1,0 +1,43 @@
+{
+  "name": "mobile",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "android": "react-native run-android",
+    "ios": "react-native run-ios",
+    "lint": "eslint . --max-warnings 0",
+    "start": "react-native start",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@repo/jsonforms-sdk": "workspace:*",
+    "@jsonforms/core": "^3.2.0",
+    "@jsonforms/react": "^3.2.0",
+    "@react-native-community/datetimepicker": "^8.0.1",
+    "react": "^19.2.0",
+    "react-native": "^0.76.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.20.0",
+    "@babel/preset-env": "^7.20.0",
+    "@babel/runtime": "^7.20.0",
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@react-native/babel-preset": "^0.76.0",
+    "@react-native/eslint-config": "^0.76.0",
+    "@react-native/metro-config": "^0.76.0",
+    "@react-native/typescript-config": "^0.76.0",
+    "@types/react": "19.2.2",
+    "@types/react-test-renderer": "^18.0.0",
+    "babel-jest": "^29.6.3",
+    "eslint": "^9.39.1",
+    "jest": "^29.6.3",
+    "prettier": "^3.7.4",
+    "react-test-renderer": "^19.2.0",
+    "typescript": "5.9.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
