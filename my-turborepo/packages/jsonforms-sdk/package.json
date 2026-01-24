@@ -1,5 +1,5 @@
 {
-  "name": "@repo/jsonforms-sdk",
+  "name": "jsonforms-sdk",
   "version": "0.0.0",
   "description": "Cross-platform JSONForms SDK for web and React Native applications",
   "keywords": [
